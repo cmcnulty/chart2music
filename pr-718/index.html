@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chart2Music PR #718: describe each point's share of a stacked bar</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 760px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.5;
+        }
+        #chart {
+            margin: 1.5rem 0;
+        }
+        #cc {
+            background-color: beige;
+            border-radius: 10px;
+            min-height: 1.5em;
+            padding: 0.5rem 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Describe each point's share of a stacked bar</h1>
+    <p>
+        A demo for
+        <a href="https://github.com/julianna-langston/chart2music/pull/718">Chart2Music PR #718</a>.
+        With the PR, a <code>translationCallback</code> can reword simple data points, and it's told each point's
+        <code>pointIndex</code> and <code>groupIndex</code>, so it can look up the other groups at the same x. Here
+        it adds each source's share of the bar, which Chart2Music can't do today.
+    </p>
+    <p>
+        Tab to the chart, then use the left and right arrow keys to move between ages, and Page Up and Page Down to
+        move between "All" and each source. What a screen reader would say appears in the box below the chart.
+        Untick the checkbox to hear Chart2Music's default descriptions instead.
+    </p>
+
+    <div id="chart">
+        <canvas></canvas>
+    </div>
+    <div id="cc"></div>
+
+    <p>
+        Source:
+        <a href="https://github.com/cmcnulty/chart2music/blob/allow-translate-simple-point/examples/charts/stackedBarPercent.js">examples/charts/stackedBarPercent.js</a>
+        (also in the gallery, <code>examples/chartjs.html</code>), with Chart2Music built from the PR's branch.
+    </p>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script type="module">
+        import { stackedBarPercent } from "./examples/charts/stackedBarPercent.js";
+        stackedBarPercent(
+            document.querySelector("#chart canvas"),
+            document.getElementById("cc")
+        );
+    </script>
+</body>
+</html>
